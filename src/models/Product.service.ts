@@ -26,7 +26,15 @@ class ProductService {
         if (inquiry.productCollection)
             match.productCollection = inquiry.productCollection;
         if (inquiry.search) {
-            match.productName = { $regex: new RegExp(inquiry.search, "i") };
+            const search = inquiry.search.replace(
+                /[.*+?^${}()|[\]\\]/g,
+                "\\$&"
+            );
+
+            match.$or = [  // MongoDB'dagi $or operatori ikkita shartdan kamida bittasi bajarilishini talab qiladi
+                { productName: { $regex: search, $options: "i" } },  // mahsulot nomi yoki brand 
+                { productBrand: { $regex: search, $options: "i" } }, // orqali qidirish mumkin bo‘ladi.
+            ];
         }
 
         const sort: T =
@@ -61,7 +69,7 @@ class ProductService {
             .exec();
         if (!result) throw new Errors(HttpCode.NOT_FOUND, Message.NO_DATA_FOUND);
 
-        // TODO If authenticated user => first => view log creation
+        //  If authenticated user => first => view log creation
         if (memberId) {
             // Check Existence
             const input: ViewInput = {
@@ -116,7 +124,14 @@ class ProductService {
     ): Promise<Product> {
         id = shapeIntoMongooseObjectId(id);
         const result = await this.productModel
-            .findOneAndUpdate({ _id: id }, input, { new: true })
+            .findOneAndUpdate(
+                { _id: id },
+                input,
+                {
+                    new: true,
+                    runValidators: true,   // runValidators: true — mahsulot yangilanayotganda ham schema'dagi validation qoidalarini tekshiradi.
+                }
+            )
             .exec();
         if (!result) throw new Errors(HttpCode.NOT_MODIFIED, Message.UPDATE_FAILED);
 
