@@ -1,9 +1,9 @@
 import mongoose, { Schema } from "mongoose";
 import {
     ProductCollection,
-    ProductSize,
+    ProductColor,
     ProductStatus,
-    ProductVolume,
+    ProductStorage,
 } from "../libs/enums/product.enums";
 
 const productSchema = new Schema(
@@ -25,26 +25,34 @@ const productSchema = new Schema(
             required: true,
         },
 
+        productBrand: {
+            type: String,
+            required: true,
+        },
+
         productPrice: {
             type: Number,
             required: true,
+            min: 0,
         },
 
         productLeftCount: {
             type: Number,
             required: true,
+            min: 0,
         },
 
-        productSize: {
+        productColor: {
             type: String,
-            enum: ProductSize,
-            default: ProductSize.NORMAL,
+            enum: ProductColor,
+            required: true,
         },
 
-        productVolume: {
-            type: String,
-            enum: ProductVolume,
-            default: ProductVolume.ONE,
+        productStorage: {
+            type: Number,
+            enum: Object.values(ProductStorage).filter(
+                (value) => typeof value === "number"
+            ),
         },
 
         productDesc: {
@@ -62,11 +70,16 @@ const productSchema = new Schema(
             default: 0,
         },
     },
-    { timestamps: true } // updatedAt, createdAt
+    { timestamps: true }
 );
 
 productSchema.index(
-    { productName: 1, productSize: 1, productVolume: 1 },
+    {
+        productBrand: 1,
+        productName: 1,
+        productColor: 1,
+        productStorage: 1,
+    },
     { unique: true }
 );
 

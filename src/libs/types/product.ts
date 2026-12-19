@@ -1,8 +1,8 @@
-import { Session } from "express-session";
 import { ObjectId } from "mongoose";
 import {
     ProductCollection,
-    ProductSize,
+    ProductColor,
+    ProductStorage,
     ProductStatus,
 } from "../enums/product.enums";
 
@@ -11,11 +11,12 @@ export interface Product {
     productStatus: ProductStatus;
     productCollection: ProductCollection;
     productName: string;
+    productBrand: string;
     productPrice: number;
     productLeftCount: number;
-    productSize: ProductSize;
-    productVolume: number;
-    productDesc?: string;
+    productColor: ProductColor;
+    productStorage?: ProductStorage;
+    productDesc: string;
     productImages: string[];
     productViews: number;
     createdAt: Date;
@@ -34,11 +35,12 @@ export interface ProductInput {
     productStatus?: ProductStatus;
     productCollection: ProductCollection;
     productName: string;
+    productBrand: string;
     productPrice: number;
     productLeftCount: number;
-    productSize?: ProductSize;
-    productVolume?: number;
-    productDesc?: string;
+    productColor: ProductColor;
+    productStorage?: ProductStorage;
+    productDesc: string;
     productImages?: string[];
     productViews?: number;
 }
@@ -48,13 +50,12 @@ export interface ProductUpdateInput {
     productStatus?: ProductStatus;
     productCollection?: ProductCollection;
     productName?: string;
+    productBrand?: string;
     productPrice?: number;
     productLeftCount?: number;
-    productSize?: ProductSize;
-    productVolume?: number;
+    productColor?: ProductColor;
+    productStorage?: ProductStorage;
     productDesc?: string;
     productImages?: string[];
     productViews?: number;
 }
-
-
