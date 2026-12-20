@@ -1,0 +1,319 @@
+[
+  {
+    "brand": "Apple",
+    "name": "iPhone 16 Pro Max",
+    "collection": "PHONE",
+    "color": "BLACK",
+    "gb": 256,
+    "usd": 1199,
+    "stock": 15,
+    "description": "The 6.9-inch Super Retina XDR display pairs with the A18 Pro chip and a 5x telephoto camera in Black Titanium.",
+    "source": "https://support.apple.com/en-us/121032"
+  },
+  {
+    "brand": "Apple",
+    "name": "iPhone 16 Pro",
+    "collection": "PHONE",
+    "color": "WHITE",
+    "gb": 128,
+    "usd": 999,
+    "stock": 18,
+    "description": "This White Titanium model combines a 6.3-inch OLED display with Camera Control and a 48MP Fusion camera.",
+    "source": "https://support.apple.com/en-gb/121031"
+  },
+  {
+    "brand": "Apple",
+    "name": "iPhone 16",
+    "collection": "PHONE",
+    "color": "BLACK",
+    "gb": 128,
+    "usd": 799,
+    "stock": 25,
+    "description": "The A18 chip powers a 6.1-inch display and a dual camera system with macro photography.",
+    "source": "https://support.apple.com/en-euro/121029"
+  },
+  {
+    "brand": "Apple",
+    "name": "iPhone 15",
+    "collection": "PHONE",
+    "color": "BLUE",
+    "gb": 128,
+    "usd": 699,
+    "stock": 20,
+    "description": "A 48MP main camera, Dynamic Island and USB-C charging come in a light blue aluminum design.",
+    "source": "https://support.apple.com/en-us/111831"
+  },
+  {
+    "brand": "Samsung",
+    "name": "Galaxy S24 Ultra",
+    "collection": "PHONE",
+    "color": "BLACK",
+    "gb": 256,
+    "usd": 1099,
+    "stock": 12,
+    "description": "Take notes with the built-in S Pen or capture fine detail with the 200MP main camera on this Titanium Black phone.",
+    "source": "https://www.samsung.com/ae/smartphones/galaxy-s/galaxy-s24-ultra-titaniumblack-256gb-sm-s928bzkcmda/"
+  },
+  {
+    "brand": "Samsung",
+    "name": "Galaxy S24",
+    "collection": "PHONE",
+    "color": "BLACK",
+    "gb": 128,
+    "usd": 749,
+    "stock": 22,
+    "description": "The compact Onyx Black handset features a 6.2-inch Dynamic AMOLED 2X screen and a 3x optical zoom camera.",
+    "source": "https://www.samsung.com/ae/business/smartphones/galaxy-s/galaxy-s24-onyx-black-128gb-sm-s921bzkbmea/"
+  },
+  {
+    "brand": "Samsung",
+    "name": "Galaxy A55 5G",
+    "collection": "PHONE",
+    "color": "BLUE",
+    "gb": 256,
+    "usd": 449,
+    "stock": 30,
+    "description": "This Awesome Iceblue phone has a 6.6-inch Super AMOLED display and optical stabilization on its 50MP main camera.",
+    "source": "https://www.samsung.com/pk/smartphones/galaxy-a/galaxy-a55-5g-awesome-iceblue-256gb-sm-a556elbwpkd/"
+  },
+  {
+    "brand": "Google",
+    "name": "Pixel 9 Pro",
+    "collection": "PHONE",
+    "color": "BLACK",
+    "gb": 256,
+    "usd": 999,
+    "stock": 14,
+    "description": "The Obsidian finish frames a 6.3-inch Super Actua display. A dedicated 5x telephoto lens brings distant subjects closer.",
+    "source": "https://support.google.com/pixelphone/answer/7158570/pixel-phone-hardware-tech-specs"
+  },
+  {
+    "brand": "Google",
+    "name": "Pixel 9",
+    "collection": "PHONE",
+    "color": "WHITE",
+    "gb": 128,
+    "usd": 799,
+    "stock": 16,
+    "description": "The Porcelain Pixel pairs a Tensor G4 processor with wide and ultrawide rear cameras and a 6.3-inch Actua screen.",
+    "source": "https://support.google.com/pixelphone/answer/7158570/pixel-phone-hardware-tech-specs"
+  },
+  {
+    "brand": "Xiaomi",
+    "name": "Redmi Note 13 Pro 5G",
+    "collection": "PHONE",
+    "color": "BLACK",
+    "gb": 256,
+    "usd": 329,
+    "stock": 35,
+    "description": "The Midnight Black edition combines a stabilized 200MP camera with a 120Hz AMOLED screen and 67W charging support.",
+    "source": "https://www.mi.com/global/product/redmi-note-13-pro-5g/specs/"
+  },
+  {
+    "brand": "Apple",
+    "name": "iPad Pro 11-inch M4",
+    "collection": "TABLET",
+    "color": "SILVER",
+    "gb": 256,
+    "usd": 999,
+    "stock": 10,
+    "description": "The M4 chip and tandem OLED Ultra Retina XDR screen support detailed drawing and video editing.",
+    "source": "https://support.apple.com/en-gb/119892"
+  },
+  {
+    "brand": "Apple",
+    "name": "iPad Air 11-inch M2",
+    "collection": "TABLET",
+    "color": "BLUE",
+    "gb": 128,
+    "usd": 599,
+    "stock": 15,
+    "description": "An M2 chip, Liquid Retina display and support for Apple Pencil Pro make this tablet a portable sketchbook.",
+    "source": "https://support.apple.com/en-gb/119894"
+  },
+  {
+    "brand": "Apple",
+    "name": "iPad 10th Generation",
+    "collection": "TABLET",
+    "color": "SILVER",
+    "gb": 64,
+    "usd": 349,
+    "stock": 24,
+    "description": "The 10.9-inch Liquid Retina screen and landscape front camera suit video calls and online classes.",
+    "source": "https://support.apple.com/en-tm/111840"
+  },
+  {
+    "brand": "Samsung",
+    "name": "Galaxy Tab S9",
+    "collection": "TABLET",
+    "color": "OTHER",
+    "gb": 128,
+    "usd": 699,
+    "stock": 12,
+    "description": "This Graphite Wi-Fi tablet includes an S Pen and an 11-inch Dynamic AMOLED 2X screen.",
+    "source": "https://www.samsung.com/ph/tablets/galaxy-tab-s/galaxy-tab-s9-wi-fi-graphite-128gb-sm-x710nzaaxtc/"
+  },
+  {
+    "brand": "Xiaomi",
+    "name": "Xiaomi Pad 6",
+    "collection": "TABLET",
+    "color": "OTHER",
+    "gb": 128,
+    "usd": 349,
+    "stock": 20,
+    "description": "The Gravity Gray tablet runs on Snapdragon 870 and features an 11-inch 144Hz display with four speakers.",
+    "source": "https://www.mi.com/uk/product/xiaomi-pad-6/specs/"
+  },
+  {
+    "brand": "Apple",
+    "name": "Apple Watch Series 10 46mm",
+    "collection": "WATCH",
+    "color": "BLACK",
+    "gb": 64,
+    "usd": 429,
+    "stock": 18,
+    "description": "The Jet Black aluminum case houses a wide-angle OLED display and a depth gauge for shallow water activities.",
+    "source": "https://support.apple.com/en-gb/121202"
+  },
+  {
+    "brand": "Apple",
+    "name": "Apple Watch Ultra 2 49mm",
+    "collection": "WATCH",
+    "color": "BLACK",
+    "gb": 64,
+    "usd": 799,
+    "stock": 8,
+    "description": "The Black Titanium case features a customizable Action button and precision dual-frequency GPS for outdoor training.",
+    "source": "https://support.apple.com/en-euro/111832"
+  },
+  {
+    "brand": "Samsung",
+    "name": "Galaxy Watch7 44mm",
+    "collection": "WATCH",
+    "color": "GREEN",
+    "usd": 299,
+    "stock": 16,
+    "description": "A green aluminum case surrounds a circular Super AMOLED display. Dual-frequency GPS tracks outdoor routes.",
+    "source": "https://www.samsung.com/us/watches/galaxy-watch7/buy/galaxy-watch7-44mm-green-wifi-bluetooth-sm-l310nzgaxaa/Samsung/"
+  },
+  {
+    "brand": "Google",
+    "name": "Pixel Watch 3 41mm",
+    "collection": "WATCH",
+    "color": "BLACK",
+    "usd": 349,
+    "stock": 12,
+    "description": "The Matte Black aluminum case holds a domed Actua display with Fitbit activity and workout tracking.",
+    "source": "https://support.google.com/googlepixelwatch/answer/12651869"
+  },
+  {
+    "brand": "Xiaomi",
+    "name": "Xiaomi Watch S3",
+    "collection": "WATCH",
+    "color": "SILVER",
+    "usd": 129,
+    "stock": 25,
+    "description": "A removable bezel surrounds the 1.43-inch AMOLED display on this silver watch with Bluetooth calling.",
+    "source": "https://www.mi.com/global/product/xiaomi-watch-s3/"
+  },
+  {
+    "brand": "Apple",
+    "name": "AirPods Pro 2 USB-C",
+    "collection": "HEADPHONE",
+    "color": "WHITE",
+    "usd": 249,
+    "stock": 30,
+    "description": "These silicone-tip earbuds offer Active Noise Cancellation and Adaptive Audio with a USB-C MagSafe charging case.",
+    "source": "https://support.apple.com/en-us/111834"
+  },
+  {
+    "brand": "Apple",
+    "name": "AirPods Max USB-C",
+    "collection": "HEADPHONE",
+    "color": "BLUE",
+    "usd": 549,
+    "stock": 10,
+    "description": "Blue aluminum ear cups and a mesh canopy pair with active noise cancellation and a Digital Crown for volume control.",
+    "source": "https://support.apple.com/en-ge/121205"
+  },
+  {
+    "brand": "Sony",
+    "name": "WH-1000XM5",
+    "collection": "HEADPHONE",
+    "color": "BLACK",
+    "usd": 349,
+    "stock": 15,
+    "description": "These wireless over-ear headphones feature adaptive noise cancellation and up to 30 hours of playback with noise cancellation enabled.",
+    "source": "https://electronics.sony.com/audio/headphones/headband/p/wh1000xm5-b"
+  },
+  {
+    "brand": "Samsung",
+    "name": "Galaxy Buds3 Pro",
+    "collection": "HEADPHONE",
+    "color": "SILVER",
+    "usd": 229,
+    "stock": 22,
+    "description": "Silver earbuds combine a two-way speaker system with adaptive noise control and touch-sensitive blade stems.",
+    "source": "https://www.samsung.com/levant/audio-sound/galaxy-buds/galaxy-buds3-pro-silver-sm-r630nzaamea/"
+  },
+  {
+    "brand": "JBL",
+    "name": "Tune 770NC",
+    "collection": "HEADPHONE",
+    "color": "BLUE",
+    "usd": 129,
+    "stock": 28,
+    "description": "Foldable blue over-ear headphones offer adaptive noise cancellation and multipoint Bluetooth connections.",
+    "source": "https://www.jbl.com/TUNE770NC.html"
+  },
+  {
+    "brand": "Apple",
+    "name": "MagSafe Charger 1m",
+    "collection": "ACCESSORY",
+    "color": "WHITE",
+    "usd": 39,
+    "stock": 40,
+    "description": "The magnetic charging puck aligns with compatible iPhones and connects to a USB-C power adapter through a one-meter cable.",
+    "source": "https://www.apple.com/uk/shop/product/mgd74zm/a/magsafe-charger-1m"
+  },
+  {
+    "brand": "Apple",
+    "name": "20W USB-C Power Adapter",
+    "collection": "ACCESSORY",
+    "color": "WHITE",
+    "usd": 19,
+    "stock": 60,
+    "description": "A compact wall adapter with a single USB-C port delivers up to 20 watts to compatible devices.",
+    "source": "https://www.apple.com/shop/product/mwvv3am/a/20w-usb-c-power-adapter"
+  },
+  {
+    "brand": "Apple",
+    "name": "Apple Pencil Pro",
+    "collection": "ACCESSORY",
+    "color": "WHITE",
+    "usd": 129,
+    "stock": 20,
+    "description": "Squeeze to open the tool palette and roll the barrel to change brush orientation on compatible iPads.",
+    "source": "https://www.apple.com/apple-pencil/"
+  },
+  {
+    "brand": "Anker",
+    "name": "PowerCore 10000",
+    "collection": "ACCESSORY",
+    "color": "BLACK",
+    "usd": 29,
+    "stock": 35,
+    "description": "This 10,000 mAh portable battery has one USB-A output and a Micro-USB input for recharging.",
+    "source": "https://service.anker.com/product-description/a085g000004x2B3AAI/powercore-10000"
+  },
+  {
+    "brand": "Logitech",
+    "name": "Pebble Mouse 2 M350s",
+    "collection": "ACCESSORY",
+    "color": "OTHER",
+    "usd": 29,
+    "stock": 30,
+    "description": "The slim Tonal Graphite Bluetooth mouse switches between three paired devices and features quiet clicks.",
+    "source": "https://www.logitech.com/en-us/shop/p/pebble-2-m350s-wireless-mouse.910-007024"
+  }
+]
