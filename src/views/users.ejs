@@ -1,90 +1,78 @@
-<%- include('includes/header') %>
+<%- include('includes/header', { pageTitle: 'Users' }) %>
 
-  <link rel="stylesheet" type="text/css" href="/css/users.css" />
-
-  <body>
-    <div class="users-container">
-      <% if(!member) { %>
-        <div class="navigation-menu">
-          <ul class="nav justify-content-center">
-            <li class="nav-item" style="cursor: pointer">
-              <a class="nav-link active" href="/admin/">Home</a>
-            </li>
-            <li class="nav-item" style="cursor: pointer">
-              <a class="nav-link" href="/admin/signup">SignUp</a>
-            </li>
-            <li class="nav-item" style="cursor: pointer">
-              <a class="nav-link" href="/admin/login">Login</a>
-            </li>
-          </ul>
+    <body>
+        <div class="admin-shell">
+            <%- include('includes/sidebar', { active: 'users' }) %>
+                <main class="workspace users-page">
+                    <header class="topbar"><span>Workspace / Users</span><span class="topbar-brand">Caravan Admin</span>
+                    </header>
+                    <div class="page-content">
+                        <div class="page-heading">
+                            <div>
+                                <h1>Customer accounts</h1>
+                                <p class="muted">View registered users and manage account status.</p>
+                            </div>
+                        </div>
+                        <% if (member) { %>
+                            <section class="panel">
+                                <div class="panel-heading">
+                                    <h2>All users</h2><span class="count">
+                                        <%= users.length %> users
+                                    </span>
+                                </div>
+                                <div class="table-scroll">
+                                    <table>
+                                        <thead>
+                                            <tr>
+                                                <th scope="col">Customer</th>
+                                                <th scope="col">Phone</th>
+                                                <th scope="col">Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <% users.forEach(function(value) { %>
+                                                <tr>
+                                                    <td>
+                                                        <div class="customer-cell"><span class="avatar customer-avatar">
+                                                                <%= String(value.memberNick || "U"
+                                                                    ).charAt(0).toUpperCase() %>
+                                                            </span><strong>
+                                                                <%= value.memberNick %>
+                                                            </strong></div>
+                                                    </td>
+                                                    <td>
+                                                        <%= value.memberPhone %>
+                                                    </td>
+                                                    <td><select class="spec-select member-status"
+                                                            id="<%= value._id || value.id %>"
+                                                            aria-label="Status for <%= value.memberNick %>">
+                                                            <% ['ACTIVE', 'BLOCK' , 'DELETE' ].forEach(function(status)
+                                                                { %>
+                                                                <option value="<%= status %>"
+                                                                    <%=value.memberStatus===status ? 'selected' : '' %>>
+                                                                    <%= status %>
+                                                                </option>
+                                                                <% }) %>
+                                                        </select></td>
+                                                </tr>
+                                                <% }) %>
+                                                    <% if (!users.length) { %>
+                                                        <tr>
+                                                            <td colspan="3" class="empty-state">No users have registered
+                                                                yet.</td>
+                                                        </tr>
+                                                        <% } %>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </section>
+                            <% } else { %>
+                                <section class="panel empty-state">Please <a href="/admin/login">login</a> first.
+                                </section>
+                                <% } %>
+                    </div>
+                </main>
         </div>
-
-        <div class="users-frame" style="color: #dddddd">
-          <div class="board" style="font-size: 40px">Please login first!</div>
-        </div>
-
-        <% } else { %>
-          <div class="navigation-menu">
-            <ul class="nav justify-content-center">
-              <li class="nav-item" style="cursor: pointer">
-                <a class="nav-link active" href="/admin/">Home</a>
-              </li>
-              <li class="nav-item" style="cursor: pointer">
-                <a class="nav-link" href="/admin/product/all">Menu</a>
-              </li>
-              <li class="nav-item" style="cursor: pointer">
-                <a class="nav-link" href="/admin/user/all">Users</a>
-              </li>
-              <li class="nav-item" style="cursor: pointer" onclick="return confirm('Do you really want to logout?')">
-                <a class="nav-link" href="/admin/logout">Logout</a>
-              </li>
-            </ul>
-          </div>
-
-          <div class="users-frame">
-            <div class="board">
-              <div class="user-table">
-                <span class="header-name" style="margin-bottom: 30px">All Users List</span>
-                <table class="table table-hover table-sm">
-                  <thead class="thead-light">
-                    <tr class="thead-light">
-                      <th scope="col">No</th>
-                      <th scope="col">Name</th>
-                      <th scope="col">Phone</th>
-                      <th scope="col">Status</th>
-                    </tr>
-                  </thead>
-                  <!--  LOOP PRODUCTS: START  -->
-                  <% users.map(function(value, index) { %>
-                    <tbody style="background: white">
-                      <td>
-                        <%= index + 1 %>
-                      </td>
-                      <td>
-                        <%= value.memberNick %>
-                      </td>
-                      <td>
-                        <%= value.memberPhone %>
-                      </td>
-                      <td style="width: 13%">
-                        <select class="spec-select member-status" id="<%= value.id %>">
-                          <option value="ACTIVE" <%=value.memberStatus==='ACTIVE' ? 'selected' : '' %> >ACTIVE</option>
-                          <option value="BLOCK" <%=value.memberStatus==='BLOCK' ? 'selected' : '' %> >BLOCK</option>
-                          <option value="DELETE" <%=value.memberStatus==='DELETE' ? 'selected' : '' %> >DELETE</option>
-                        </select>
-                      </td>
-                    </tbody>
-                    <% }) %>
-
-                      <!--  LOOP PRODUCTS: END  -->
-                </table>
-              </div>
-            </div>
-          </div>
-          <% } %>
-    </div>
-
-    <script type="text/javascript" src="/js/users.js"></script>
-  </body>
-
-  <%- include('includes/footer') %>
+        <script src="/js/users.js"></script>
+    </body>
+    <%- include('includes/footer') %>

@@ -1,0 +1,34 @@
+<aside class="sidebar">
+    <a class="brand" href="/admin">
+        <span class="brand-mark" aria-hidden="true">C</span>
+        <span>Caravan<small>ADMIN CONSOLE</small></span>
+    </a>
+    <nav class="sidebar-nav" aria-label="Admin navigation">
+        <a class="nav-link <%= active === 'home' ? 'active' : '' %>" href="/admin" <%- active==='home'
+            ? 'aria-current="page"' : '' %>><span class="nav-icon" aria-hidden="true">⌂</span> Overview</a>
+        <% if (member) { %>
+            <a class="nav-link <%= active === 'products' ? 'active' : '' %>" href="/admin/product/all" <%-
+                active==='products' ? 'aria-current="page"' : '' %>><span class="nav-icon" aria-hidden="true">▦</span>
+                Products</a>
+            <a class="nav-link <%= active === 'users' ? 'active' : '' %>" href="/admin/user/all" <%- active==='users'
+                ? 'aria-current="page"' : '' %>><span class="nav-icon" aria-hidden="true">◎</span> Users</a>
+            <% } else { %>
+                <a class="nav-link" href="/admin/login"><span class="nav-icon" aria-hidden="true">↗</span> Login </a>
+                <a class="nav-link" href="/admin/signup"><span class="nav-icon" aria-hidden="true">+</span> Sign Up</a>
+                <% } %>
+    </nav>
+    <% if (member) { %>
+        <div class="sidebar-account">
+            <div class="avatar">
+                <%= String(member.memberNick || "A" ).charAt(0).toUpperCase() %>
+            </div>
+            <div class="account-info"><strong>
+                    <%= member.memberNick %>
+                </strong><small>
+                    <%= member.memberType %>
+                </small></div>
+        </div>
+        <a class="logout" href="/admin/logout" onclick="return confirm('Do you want to logout?')">Logout <span
+                aria-hidden="true">↗</span></a>
+        <% } %>
+</aside>

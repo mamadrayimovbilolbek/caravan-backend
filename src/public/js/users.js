@@ -1,28 +1,33 @@
 console.log("Users frontend javascript file");
+
 $(function () {
-    $(".member-status").on("change", function (e) {
-        const id = e.target.id;
-        console.log("id:", id);
+    $(".member-status").each(function () {
+        $(this).data("previousStatus", this.value);
+    }).on("change", async function () {
+        const select = $(this);
+        const id = this.id;
+        const memberStatus = this.value;
+        const previousStatus = select.data("previousStatus");
 
-        const memberStatus = $(`#${id}.member-status`).val();
-        console.log("memberStatus:", memberStatus);
+        select.prop("disabled", true);
 
-        axios
-            .post("/admin/user/edit", {
+        try {
+            const response = await axios.post("/admin/user/edit", {
                 _id: id,
-                memberStatus: memberStatus,
-            })
-            .then((response) => {
-                console.log("response:", response);
-                const result = response.data;
-
-                if (result.data) {
-                    $(".member-status").blur();
-                } else alert("User update failed!");
-            })
-            .catch((err) => {
-                console.log(err);
-                alert("User update failed!");
+                memberStatus,
             });
+
+            if (!response.data.data) {
+                throw new Error("User update failed");
+            }
+            select.data("previousStatus", memberStatus);
+            select.blur();
+        } catch (err) {
+            console.log(err);
+            select.val(previousStatus);
+            alert("User update failed!");
+        } finally {
+            select.prop("disabled", false);
+        }
     });
 });

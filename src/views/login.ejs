@@ -1,32 +1,37 @@
-<%- include('includes/header') %>
+<%- include('includes/header', { pageTitle: 'Login' }) %>
 
-  <link rel="stylesheet" type="text/css" href="/css/login.css" />
-
-  <body>
-    <form class="login-container" action="/admin/login" METHOD="POST">
-      <div class="login-frame">
-        <div class="login-top">
-          <span>Enter</span>
-          <div>Go back <a href="/admin" style="color: #6440fb">Home</a></div>
-          <p>
-            Not registered yet?
-            <a href="/admin/signup" style="color: #6440fb">Signup</a>
-          </p>
-        </div>
-        <div class="login-input-frame">
-          <div class="login-input-container">
-            <label>Admin *</label>
-            <input type="text" name="memberNick" class="member-nick" placeholder="Username" value="" required />
-          </div>
-          <div class="login-input-container">
-            <label>Password *</label>
-            <input type="password" name="memberPassword" class="member-password" placeholder="Password" value=""
-              required />
-          </div>
-        </div>
-        <button class="login-btn btn" name="login" type="submit">Login</button>
-      </div>
-    </form>
-  </body>
-
-  <%- include('includes/footer') %>
+    <body class="auth-page">
+        <main class="auth-shell">
+            <section class="auth-aside">
+                <a class="brand" href="/admin"><span class="brand-mark"
+                        aria-hidden="true">C</span><span>Caravan<small>ADMIN CONSOLE</small></span></a>
+                <div class="auth-intro">
+                    <p class="eyebrow">CARAVAN MOBILE STORE</p>
+                    <h1>Manage your store with confidence.</h1>
+                    <p>Your product catalog and customer accounts, all in one workspace.</p>
+                </div>
+                <div class="auth-decoration" aria-hidden="true"><i></i><i></i><i></i></div>
+                <a class="back-link" href="/admin">← Back to overview</a>
+            </section>
+            <section class="auth-main">
+                <form class="auth-form login-container" action="/admin/login" method="POST">
+                    <h2>Login</h2>
+                    <p class="muted">Enter your administrator credentials.</p>
+                    <div class="field">
+                        <label for="login-nick">Username</label>
+                        <input id="login-nick" type="text" name="memberNick" class="member-nick"
+                            placeholder="Enter username" autocomplete="username" required />
+                    </div>
+                    <div class="field">
+                        <label for="login-password">Password</label>
+                        <input id="login-password" type="password" name="memberPassword" class="member-password"
+                            placeholder="Enter password" autocomplete="current-password" required />
+                    </div>
+                    <button class="btn btn-primary auth-submit login-btn" name="login" type="submit">Login<span
+                            aria-hidden="true">→</span></button>
+                    <p class="auth-switch">Not registered yet? <a href="/admin/signup">Signup</a></p>
+                </form>
+            </section>
+        </main>
+    </body>
+    <%- include('includes/footer') %>

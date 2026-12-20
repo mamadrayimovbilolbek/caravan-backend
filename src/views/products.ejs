@@ -1,236 +1,89 @@
-<%- include('includes/header') %>
-
-    <link rel="stylesheet" type="text/css" href="/css/products.css" />
-
-    <body>
-        <div class="products-container">
-            <div class="navigation-menu">
-                <ul class="nav justify-content-center">
-                    <li class="nav-item" style="cursor: pointer">
-                        <a class="nav-link" href="/admin/">Home</a>
-                    </li>
-                    <li class="nav-item" style="cursor: pointer">
-                        <a class="nav-link active" href="/admin/product/all">Products</a>
-                    </li>
-                    <li class="nav-item" style="cursor: pointer">
-                        <a class="nav-link" href="/admin/user/all">Users</a>
-                    </li>
-                    <li class="nav-item" style="cursor: pointer" onclick="return confirm('Do you want to logout?')">
-                        <a class="nav-link" href="/admin/logout">Logout</a>
-                    </li>
-                </ul>
-            </div>
-
-            <div class="restaurant-menu-frame">
-                <div class="board">
-                    <div class="dishes-table">
-                        <span class="new-dish-txt" style="margin-bottom: 30px">
-                            PRODUCT MANAGEMENT
-                        </span>
-
-                        <table class="table table-bordered table-hover">
-                            <thead class="thead-light">
-                                <tr class="thead-light">
-                                    <th scope="col">T/r</th>
-                                    <th scope="col">Product Name</th>
-                                    <th scope="col">Brand</th>
-                                    <th scope="col">Product Type</th>
-                                    <th scope="col">Color</th>
-                                    <th scope="col">Storage</th>
-                                    <th scope="col">Price ($)</th>
-                                    <th scope="col">Stock</th>
-                                    <th scope="col">Status</th>
-                                </tr>
-                            </thead>
-
-                            <tbody style="background: white">
-                                <% products.map(function(value, key) { %>
-                                    <tr>
-                                        <td>
-                                            <%= key + 1 %>
-                                        </td>
-                                        <td>
-                                            <%= value.productName %>
-                                        </td>
-                                        <td>
-                                            <%= value.productBrand %>
-                                        </td>
-                                        <td>
-                                            <%= value.productCollection %>
-                                        </td>
-                                        <td>
-                                            <%= value.productColor %>
-                                        </td>
-                                        <td>
-                                            <%= value.productStorage===1024 ? "1 TB" : value.productStorage ?
-                                                value.productStorage + " GB" : "-" %>
-                                        </td>
-                                        <td>
-                                            <%= value.productPrice %>
-                                        </td>
-                                        <td>
-                                            <%= value.productLeftCount %>
-                                        </td>
-                                        <td>
-                                            <select class="spec-select new-product-status" id="<%= value._id %>">
-                                                <option value="PAUSE" <%=value.productStatus==="PAUSE" ? "selected" : ""
-                                                    %>>
-                                                    PAUSE
-                                                </option>
-                                                <option value="PROCESS" <%=value.productStatus==="PROCESS" ? "selected"
-                                                    : "" %>>
-                                                    PROCESS
-                                                </option>
-                                                <option value="DELETE" <%=value.productStatus==="DELETE" ? "selected"
-                                                    : "" %>>
-                                                    DELETE
-                                                </option>
-                                            </select>
-                                        </td>
-                                    </tr>
-                                    <% }) %>
-                            </tbody>
-                        </table>
-
-                        <div class="long-input" style="align-items: flex-end; margin-bottom: 25px">
-                            <button class="btn btn-primary" id="process-btn">
-                                New Product
-                            </button>
+<%- include('includes/header', { pageTitle: 'Products' }) %>
+<body>
+    <div class="admin-shell products-container">
+        <%- include('includes/sidebar', { active: 'products' }) %>
+        <main class="workspace">
+            <header class="topbar"><span>Workspace / Products</span><span class="topbar-brand">Caravan Admin</span></header>
+            <div class="page-content">
+                <div class="page-heading">
+                    <div><h1>Product catalog</h1><p class="muted">Manage your phones, accessories and inventory.</p></div>
+                    <button type="button" class="btn btn-primary" id="process-btn" aria-controls="new-product-form" aria-expanded="false"><span aria-hidden="true">＋</span> New product</button>
+                </div>
+                <div class="metrics">
+                    <div class="metric"><span>Total products</span><strong><%= products.length %></strong></div>
+                    <div class="metric"><span>On sale</span><strong id="active-product-count"><%= products.filter(p => p.productStatus === "PROCESS").length %></strong></div>
+                    <div class="metric"><span>Paused</span><strong id="paused-product-count"><%= products.filter(p => p.productStatus === "PAUSE").length %></strong></div>
+                </div>
+                <form id="new-product-form" onsubmit="return validateForm()" action="/admin/product/create" method="POST" class="panel dish-container" enctype="multipart/form-data">
+                    <div class="panel-heading"><div><h2>New product</h2><p class="muted">Add product details and up to four images.</p></div></div>
+                    <div class="form-body">
+                        <div class="form-grid">
+                            <div class="field"><label for="product-name">Product name</label><input id="product-name" type="text" name="productName" class="product-name" placeholder="e.g. Galaxy S24" required /></div>
+                            <div class="field"><label for="product-brand">Brand</label><input id="product-brand" type="text" name="productBrand" class="product-brand" placeholder="e.g. Samsung" required /></div>
+                            <div class="field"><label for="product-price">Price (USD)</label><input id="product-price" type="number" name="productPrice" class="product-price" placeholder="0.00" min="0" step="0.01" required /></div>
+                            <div class="field"><label for="product-stock">Stock quantity</label><input id="product-stock" type="number" name="productLeftCount" class="product-left-count" placeholder="0" min="0" step="1" required /></div>
+                            <div class="field"><label for="product-type">Product type</label><select id="product-type" class="product-collection" name="productCollection">
+                                <option value="PHONE">Phone</option><option value="TABLET">Tablet</option><option value="WATCH">Watch</option><option value="HEADPHONE">Headphone</option><option value="ACCESSORY">Accessory</option>
+                            </select></div>
+                            <div class="field"><label for="product-color">Color</label><select id="product-color" class="product-color" name="productColor">
+                                <% ['BLACK','WHITE','BLUE','SILVER','GOLD','GREEN','OTHER'].forEach(function(color) { %><option value="<%= color %>"><%= color.charAt(0) + color.slice(1).toLowerCase() %></option><% }) %>
+                            </select></div>
+                            <div class="field" id="product-storage"><label for="storage-value">Storage</label><select id="storage-value" class="product-storage" name="productStorage">
+                                <option value="64">64 GB</option><option value="128" selected>128 GB</option><option value="256">256 GB</option><option value="512">512 GB</option><option value="1024">1 TB</option>
+                            </select></div>
+                            <div class="field full-width"><label for="product-desc">Description</label><textarea id="product-desc" name="productDesc" class="product-desc" placeholder="Describe your product..." rows="4" required></textarea></div>
+                        </div>
+                        <input type="hidden" name="productStatus" value="PAUSE" class="product-status" />
+                        <div class="field image-field">
+                            <label>Product images</label>
+                            <p class="muted">JPG or PNG. The first image is required.</p>
+                            <div class="media-frame">
+                                <% ['one','two','three','four'].forEach(function(word, index) { const n = index + 1; %>
+                                    <div class="upload-item">
+                                        <label class="upload-img-box" for="file-<%= n %>">
+                                            <img src="/img/upload.svg" id="image-section-<%= n %>" alt="" />
+                                            <span class="upload-hint">Choose image</span>
+                                            <input type="file" id="file-<%= n %>" name="productImages" class="image-<%= word %>" accept=".jpg,.jpeg,.png" <%= n === 1 ? 'required' : '' %> onchange="previewFileHandler(this, <%= n %>)" aria-label="<%= n === 1 ? 'Main product image' : 'Additional product image ' + n %>" />
+                                        </label>
+                                        <small><%= n === 1 ? 'Main image · required' : 'Image ' + n + ' · optional' %></small>
+                                    </div>
+                                <% }) %>
+                            </div>
                         </div>
                     </div>
-
-                    <form onsubmit="return validateForm()" action="/admin/product/create" method="POST"
-                        class="dish-container" enctype="multipart/form-data">
-
-                        <div class="long-input" style="display: flex; align-items: center">
-                            <span class="new-dish-txt">
-                                NEW PRODUCT DETAIL
-                            </span>
-                        </div>
-
-                        <div class="login-input-frame">
-                            <div class="long-input">
-                                <label>Product Name</label>
-                                <input type="text" placeholder="Name" name="productName" class="product-name"
-                                    required />
-                            </div>
-
-                            <input type="hidden" name="productStatus" value="PAUSE" class="product-status" />
-                        </div>
-
-                        <div class="long-input">
-                            <label>Product Brand</label>
-                            <input type="text" placeholder="Brand" name="productBrand" class="product-brand" required />
-                        </div>
-
-                        <div class="half-input-frame">
-                            <div class="half-input">
-                                <label>Product Price ($)</label>
-                                <input type="number" placeholder="Price" name="productPrice" class="product-price"
-                                    min="0" step="0.01" required />
-                            </div>
-
-                            <div class="half-input">
-                                <label>Stock Quantity</label>
-                                <input type="number" placeholder="Quantity" name="productLeftCount"
-                                    class="product-left-count" min="0" step="1" required />
-                            </div>
-                        </div>
-
-                        <div class="half-input-frame">
-                            <div class="half-input">
-                                <label>Product Type</label>
-                                <select class="product-collection" name="productCollection">
-                                    <option value="PHONE" selected>Phone</option>
-                                    <option value="TABLET">Tablet</option>
-                                    <option value="WATCH">Watch</option>
-                                    <option value="HEADPHONE">Headphone</option>
-                                    <option value="ACCESSORY">Accessory</option>
-                                </select>
-                            </div>
-
-                            <div class="half-input">
-                                <label>Product Color</label>
-                                <select class="product-color" name="productColor">
-                                    <option value="BLACK" selected>Black</option>
-                                    <option value="WHITE">White</option>
-                                    <option value="BLUE">Blue</option>
-                                    <option value="SILVER">Silver</option>
-                                    <option value="GOLD">Gold</option>
-                                    <option value="GREEN">Green</option>
-                                    <option value="OTHER">Other</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div class="half-input-frame" id="product-storage">
-                            <div class="half-input">
-                                <label>Product Storage</label>
-                                <select class="product-storage" name="productStorage">
-                                    <option value="64">64 GB</option>
-                                    <option value="128" selected>128 GB</option>
-                                    <option value="256">256 GB</option>
-                                    <option value="512">512 GB</option>
-                                    <option value="1024">1 TB</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div class="long-input">
-                            <label>Product Description</label>
-                            <textarea name="productDesc" class="product-desc" required></textarea>
-                        </div>
-
-                        <div class="img-frame">
-                            <label>Product Images</label>
-
-                            <div class="media-frame">
-                                <div class="upload-img-box">
-                                    <img src="/img/upload.svg" class="1" id="image-section-1" />
-
-                                    <input type="file" id="file-1" name="productImages" class="image-one"
-                                        accept=".jpg,.jpeg,.png" required onchange="previewFileHandler(this, 1)" />
-                                </div>
-
-                                <div class="upload-img-box">
-                                    <img src="/img/upload.svg" class="2" id="image-section-2" />
-
-                                    <input type="file" id="file-2" name="productImages" class="image-two"
-                                        accept=".jpg,.jpeg,.png" onchange="previewFileHandler(this, 2)" />
-                                </div>
-
-                                <div class="upload-img-box">
-                                    <img src="/img/upload.svg" class="3" id="image-section-3" />
-
-                                    <input type="file" id="file-3" name="productImages" class="image-three"
-                                        accept=".jpg,.jpeg,.png" onchange="previewFileHandler(this, 3)" />
-                                </div>
-
-                                <div class="upload-img-box">
-                                    <img src="/img/upload.svg" class="4" id="image-section-4" />
-
-                                    <input type="file" id="file-4" name="productImages" class="image-four"
-                                        accept=".jpg,.jpeg,.png" onchange="previewFileHandler(this, 4)" />
-                                </div>
-
-                            </div>
-                        </div>
-
-                        <div class="operation-buttons">
-                            <button type="button" class="btn btn-danger" id="cancel-btn">
-                                Cancel
-                            </button>
-
-                            <button type="submit" class="btn btn-primary" id="create-btn">
-                                Create
-                            </button>
-                        </div>
-                    </form>
-                </div>
+                    <div class="form-actions"><button type="button" class="btn btn-secondary" id="cancel-btn">Cancel</button><button type="submit" class="btn btn-primary" id="create-btn">Create product</button></div>
+                </form>
+                <section class="panel catalog-panel">
+                    <div class="panel-heading"><h2>All products</h2><span class="count"><%= products.length %> items</span></div>
+                    <div class="table-scroll">
+                        <table>
+                            <thead><tr><th scope="col">Product</th><th scope="col">Category</th><th scope="col">Color</th><th scope="col">Storage</th><th scope="col">Price</th><th scope="col">Stock</th><th scope="col">Status</th></tr></thead>
+                            <tbody>
+                                <% products.forEach(function(value) { %>
+                                    <tr>
+                                        <td><div class="product-cell"><div class="product-thumb">
+                                            <% if (value.productImages && value.productImages[0]) { %>
+                                                <img src="/<%= String(value.productImages[0]).replace(/^\/+/, '') %>" alt="" loading="lazy" />
+                                            <% } else { %><span aria-hidden="true">▦</span><% } %>
+                                        </div><div><strong><%= value.productName %></strong><small><%= value.productBrand %></small></div></div></td>
+                                        <td><%= value.productCollection %></td>
+                                        <td><%= value.productColor %></td>
+                                        <td><%= value.productStorage === 1024 ? "1 TB" : value.productStorage ? value.productStorage + " GB" : "—" %></td>
+                                        <td class="price"><%= Number(value.productPrice).toLocaleString('en-US', { style: 'currency', currency: 'USD' }) %></td>
+                                        <td><%= value.productLeftCount %></td>
+                                        <td><select class="spec-select new-product-status" id="<%= value._id %>" aria-label="Status for <%= value.productName %>">
+                                            <% ['PAUSE','PROCESS','DELETE'].forEach(function(status) { %><option value="<%= status %>" <%= value.productStatus === status ? 'selected' : '' %>><%= status %></option><% }) %>
+                                        </select></td>
+                                    </tr>
+                                <% }) %>
+                                <% if (!products.length) { %><tr><td colspan="7" class="empty-state">No products yet. Select New product to add your first item.</td></tr><% } %>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
             </div>
-        </div>
-
-        <script type="text/javascript" src="/js/products.js"></script>
-    </body>
-
-    <%- include('includes/footer') %>
+        </main>
+    </div>
+    <script src="/js/products.js"></script>
+</body>
+<%- include('includes/footer') %>
