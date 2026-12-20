@@ -10,18 +10,20 @@ class AuthService {
     this.secretToken = process.env.SECRET_TOKEN as string;
   }
 
-  public createToken(payload: Member): Promise<string> {
+  public createToken(payload: Member) {
     return new Promise((resolve, reject) => {
       const duration = `${AUTH_TIMER}h`;
 
-      const { memberPassword, ...safePayload } = payload;
-
       jwt.sign(
-        safePayload,
-        this.secretToken,
-        { expiresIn: duration },
+        payload,
+        process.env.SECRET_TOKEN as string,
+        {
+          expiresIn: duration,
+        },
         (err, token) => {
           if (err) {
+            console.error("JWT SIGN ERROR:", err.message);
+
             reject(
               new Errors(
                 HttpCode.UNAUTHORIZED,
@@ -39,7 +41,7 @@ class AuthService {
   public async checkAuth(token: string): Promise<Member> {
     const result = jwt.verify(
       token,
-      this.secretToken
+      process.env.SECRET_TOKEN as string
     ) as Member;
 
     console.log(`--- [AUTH] memberNick: ${result.memberNick} ---`);
