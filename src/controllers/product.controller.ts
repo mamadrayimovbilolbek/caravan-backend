@@ -45,7 +45,11 @@ productController.getProducts = async (req: Request, res: Response) => {
 productController.getProduct = async (req: ExtendedRequest, res: Response) => {
     try {
         console.log("getProduct");
-        const { id } = req.params;
+        const id = req.params.id;
+
+        if (typeof id !== "string") {
+            throw new Errors(HttpCode.BAD_REQUEST, Message.NO_DATA_FOUND);
+        }
 
         const memberId = req.member?._id ?? null;
         const result = await productService.getProduct(memberId, id);
@@ -107,6 +111,10 @@ productController.updateChosenProduct = async (req: Request, res: Response) => {
     try {
         console.log("updateChosenProduct");
         const id = req.params.id;
+
+        if (typeof id !== "string") {
+            throw new Errors(HttpCode.BAD_REQUEST, Message.NO_DATA_FOUND);
+        }
 
         const result = await productService.updateChosenProduct(id, req.body);
 

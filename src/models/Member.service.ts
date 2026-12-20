@@ -14,9 +14,10 @@ class MemberService {
 
     /** SPA */
 
-    public async getRestaurant(): Promise<Member> {
+    public async getAdmin(): Promise<Member> {
         const result = await this.memberModel
-            .findOne({ memberType: MemberType.RESTAURANT })
+            .findOne({ memberType: MemberType.ADMIN })
+            .select("-memberPassword")
             .exec();
 
         if (!result) throw new Errors(HttpCode.NOT_FOUND, Message.NO_DATA_FOUND);
@@ -40,7 +41,7 @@ class MemberService {
     }
 
     public async login(input: LoginInput): Promise<Member> {
-        // TODO consider member status later
+        //  consider member status later
         const member = await this.memberModel
             .findOne(
                 {
@@ -67,7 +68,11 @@ class MemberService {
             throw new Errors(HttpCode.UNAUTHORIZED, Message.WRONG_PASSWORD);
         }
 
-        return await this.memberModel.findById(member._id).lean().exec();
+        return await this.memberModel
+            .findById(member._id)
+            .select("-memberPassword")
+            .lean()
+            .exec();
 
     }
 
@@ -79,6 +84,7 @@ class MemberService {
                 _id: memberId,
                 memberStatus: MemberStatus.ACTIVE,
             })
+            .select("-memberPassword")
             .exec();
 
         if (!result)
@@ -135,7 +141,7 @@ class MemberService {
 
     public async processSignup(input: MemberInput): Promise<Member> {
         const exist = await this.memberModel
-            .findOne({ memberType: MemberType.RESTAURANT })
+            .findOne({ memberType: MemberType.ADMIN })
             .exec();
         console.log("exist:", exist)
         if (exist) throw new Errors(HttpCode.BAD_REQUEST, Message.CREATE_FAILED);
@@ -174,12 +180,16 @@ class MemberService {
             throw new Errors(HttpCode.UNAUTHORIZED, Message.WRONG_PASSWORD);
         }
 
-        return await this.memberModel.findById(member._id).exec();
+        return await this.memberModel
+            .findById(member._id)
+            .select("-memberPassword")
+            .exec();
     }
 
     public async getUsers(): Promise<Member[]> {
         const result = await this.memberModel
             .find({ memberType: MemberType.USER })
+            .select("-memberPassword")
             .exec();
 
         if (!result) throw new Errors(HttpCode.NOT_FOUND, Message.NO_DATA_FOUND);

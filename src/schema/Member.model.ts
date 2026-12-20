@@ -32,7 +32,7 @@ const memberSchema = new Schema({
     memberPassword: {
         type: String,
         select: false,
-        reqired: true,
+        required: true,
     },
 
     memberAddress: {

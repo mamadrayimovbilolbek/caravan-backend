@@ -5,20 +5,21 @@ import { ExtendedRequest, LoginInput, Member, MemberInput, MemberUpdateInput } f
 import Errors, { HttpCode, Message } from "../libs/Errors";
 import AuthService from "../models/Auth.service";
 import { AUTH_TIMER } from "../libs/config";
+import { MemberType, MemberStatus } from "../libs/enums/member.enum";
 
 const memberService = new MemberService();
 const authService = new AuthService();
 
 const memberController: T = {};
 
-memberController.getRestaurant = async (req: Request, res: Response) => {
+memberController.getAdmin = async (req: Request, res: Response) => {
     try {
-        console.log("getRestaurant");
-        const result = await memberService.getRestaurant();
+        console.log("getAdmin");
+        const result = await memberService.getAdmin();
 
         res.status(HttpCode.OK).json(result);
     } catch (err) {
-        console.log("Error, getRestaurant:", err);
+        console.log("Error, getAdmin:", err);
         if (err instanceof Errors) res.status(err.code).json(err);
         else res.status(Errors.standard.code).json(Errors.standard)
     }
@@ -29,9 +30,17 @@ memberController.signup = async (req: Request, res: Response) => {
         console.log("signup");
         console.log("body:", req.body);
 
-        const input: MemberInput = req.body,
-            result: Member = await memberService.signup(input),
-            token = await authService.createToken(result);
+        const input: MemberInput = {
+            memberNick: req.body.memberNick,
+            memberPhone: req.body.memberPhone,
+            memberPassword: req.body.memberPassword,
+            memberType: MemberType.USER,
+            memberStatus: MemberStatus.ACTIVE,
+            memberPoints: 0,
+        };
+
+        const result: Member = await memberService.signup(input);
+        const token = await authService.createToken(result);
 
         res.cookie("accessToken", token, {
             maxAge: AUTH_TIMER * 3600 * 1000,
@@ -97,7 +106,13 @@ memberController.getMemberDetail = async (req: ExtendedRequest, res: Response) =
 memberController.updateMember = async (req: ExtendedRequest, res: Response) => {
     try {
         console.log("updateMember");
-        const input: MemberUpdateInput = req.body;
+        const input: MemberUpdateInput = {
+            _id: req.member._id,
+            memberNick: req.body.memberNick,
+            memberPhone: req.body.memberPhone,
+            memberAddress: req.body.memberAddress,
+            memberDesc: req.body.memberDesc,
+        };
         if (req.file) input.memberImage = req.file.path.replace(/\\/, "/");
         const result = await memberService.updateMember(req.member, input);
 

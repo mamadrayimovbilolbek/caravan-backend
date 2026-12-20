@@ -7,8 +7,8 @@ import Errors, { HttpCode, Message } from "../libs/Errors";
 
 const memberService = new MemberService();
 
-const restaurantController: T = {};
-restaurantController.goHome = (req: Request, res: Response) => {
+const adminController: T = {};
+adminController.goHome = (req: Request, res: Response) => {
     try {
         console.log("goHome");
         res.render("home");
@@ -18,7 +18,7 @@ restaurantController.goHome = (req: Request, res: Response) => {
     }
 };
 
-restaurantController.getLogin = (req: Request, res: Response) => {
+adminController.getLogin = (req: Request, res: Response) => {
     try {
         console.log("getLogin");
         res.render("login");
@@ -28,7 +28,7 @@ restaurantController.getLogin = (req: Request, res: Response) => {
     }
 };
 
-restaurantController.getSignup = (req: Request, res: Response) => {
+adminController.getSignup = (req: Request, res: Response) => {
     try {
         console.log("getSignup");
         res.render("signup");
@@ -38,21 +38,20 @@ restaurantController.getSignup = (req: Request, res: Response) => {
     }
 };
 
-restaurantController.processSignup = async (req: AdminRequest, res: Response) => {
+adminController.processSignup = async (req: AdminRequest, res: Response) => {
     try {
         console.log("processSignup");
-        console.log("salom");
 
         const file = req.file;
         if (!file)
             throw new Errors(HttpCode.BAD_REQUEST, Message.SOMETHING_WENT_WRONG);
 
-        console.log("salom2")
         const newMember: MemberInput = req.body;
         newMember.memberImage = file?.path.replace(/\\/g, "/");
-        newMember.memberType = MemberType.RESTAURANT;
+        newMember.memberType = MemberType.ADMIN;
         const result = await memberService.processSignup(newMember);
-        // ToDo  SESSIONS AUTHENTICATION
+
+        //   SESSIONS AUTHENTICATION
 
         req.session.member = result;
         req.session.save(function () {
@@ -64,18 +63,19 @@ restaurantController.processSignup = async (req: AdminRequest, res: Response) =>
         const message =
             err instanceof Errors ? err.message : Message.SOMETHING_WENT_WRONG;
         res.send(
-            `<script> alert("${message}"); window.location.replace('admin/signup')  </script>`
+            `<script> alert("${message}"); window.location.replace('/admin/signup')  </script>`
         );
     }
 };
 
-restaurantController.processLogin = async (req: AdminRequest, res: Response) => {
+adminController.processLogin = async (req: AdminRequest, res: Response) => {
     try {
         console.log("processLogin");
 
         const input: LoginInput = req.body;
         const result = await memberService.processLogin(input)
-        // ToDo  SESSIONS AUTHENTICATION
+
+        //   SESSIONS AUTHENTICATION
 
         req.session.member = result;
         req.session.save(function () {
@@ -88,12 +88,12 @@ restaurantController.processLogin = async (req: AdminRequest, res: Response) => 
         const message =
             err instanceof Errors ? err.message : Message.SOMETHING_WENT_WRONG;
         res.send(
-            `<script> alert("${message}"); window.location.replace('admin/login')  </script>`
+            `<script> alert("${message}"); window.location.replace('/admin/login')  </script>`
         );
     }
 };
 
-restaurantController.logout = async (
+adminController.logout = async (
     req: AdminRequest,
     res: Response
 ) => {
@@ -108,7 +108,7 @@ restaurantController.logout = async (
     }
 };
 
-restaurantController.getUsers = async (req: Request, res: Response) => {
+adminController.getUsers = async (req: Request, res: Response) => {
     try {
         console.log("getUsers");
         const result = await memberService.getUsers();
@@ -121,7 +121,7 @@ restaurantController.getUsers = async (req: Request, res: Response) => {
     }
 };
 
-restaurantController.updateChosenUser = async (req: Request, res: Response) => {
+adminController.updateChosenUser = async (req: Request, res: Response) => {
     try {
         console.log("updateChosenUser");
         const result = await memberService.updateChosenUser(req.body);
@@ -134,7 +134,7 @@ restaurantController.updateChosenUser = async (req: Request, res: Response) => {
     }
 };
 
-restaurantController.checkAuthSession = async (
+adminController.checkAuthSession = async (
     req: AdminRequest,
     res: Response
 ) => {
@@ -148,21 +148,21 @@ restaurantController.checkAuthSession = async (
     }
 };
 
-restaurantController.verifyRestaurant = (
+adminController.verifyAdmin = (
     req: AdminRequest,
     res: Response,
     next: NextFunction
 ) => {
-    if (req.session?.member?.memberType === MemberType.RESTAURANT) {
+    if (req.session?.member?.memberType === MemberType.ADMIN) {
         req.member = req.session.member;
         next();
     } else {
         const message = Message.NOT_AUTHENTICATED;
         res.send(
-            `<script> alert("${message}"); window.location.replace('admin/login') </script>`
+            `<script> alert("${message}"); window.location.replace('/admin/login') </script>`
         )
     }
 };
 
 
-export default restaurantController;
+export default adminController;
