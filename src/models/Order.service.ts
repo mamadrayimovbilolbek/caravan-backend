@@ -7,6 +7,8 @@ import Errors, { HttpCode, Message } from "../libs/Errors";
 import { ObjectId } from "mongoose";
 import { OrderStatus } from "../libs/enums/order.enum";
 import MemberService from "./Member.service";
+import ProductModel from "../schema/Product.model";
+import { ProductStatus } from "../libs/enums/product.enums";
 
 class OrderService {
   private readonly orderModel;
@@ -24,25 +26,83 @@ class OrderService {
     input: OrderItemInput[]
   ): Promise<Order> {
     const memberId = shapeIntoMongooseObjectId(member._id);
-    const amount = input.reduce((accumulator: number, item: OrderItemInput) => {
-      return accumulator + item.itemPrice * item.itemQuantity;
-    }, 0);
-    const delivery = amount < 100 ? 5 : 0;
+
+    if (!Array.isArray(input) || !input.length) {
+      throw new Errors(HttpCode.BAD_REQUEST, Message.CREATE_FAILED);
+    }
 
     try {
+      const verifiedItems: OrderItemInput[] = [];
+      const seenProducts = new Set<string>();
+
+      for (const item of input) {
+        if (
+          !Number.isInteger(item.itemQuantity) ||
+          item.itemQuantity < 1
+        ) {
+          throw new Errors(
+            HttpCode.BAD_REQUEST,
+            Message.CREATE_FAILED
+          );
+        }
+
+        const productId = shapeIntoMongooseObjectId(
+          item.productId
+        );
+
+        if (seenProducts.has(String(productId))) {
+          throw new Errors(
+            HttpCode.BAD_REQUEST,
+            Message.CREATE_FAILED
+          );
+        }
+
+        seenProducts.add(String(productId));
+
+        const product = await ProductModel.findOne({
+          _id: productId,
+          productStatus: ProductStatus.PROCESS,
+        }).exec();
+
+        if (
+          !product ||
+          product.productLeftCount < item.itemQuantity
+        ) {
+          throw new Errors(
+            HttpCode.BAD_REQUEST,
+            Message.CREATE_FAILED
+          );
+        }
+
+        verifiedItems.push({
+          productId: productId,
+          itemQuantity: item.itemQuantity,
+          itemPrice: product.productPrice,
+        });
+      }
+
+      const amount = verifiedItems.reduce(
+        (total, item) =>
+          total + item.itemPrice * item.itemQuantity,
+        0
+      );
+
+      const delivery = amount < 100 ? 5 : 0;
+
       const newOrder: Order = await this.orderModel.create({
         orderTotal: amount + delivery,
         orderDelivery: delivery,
         memberId: memberId,
       });
 
-      const orderId = newOrder._id;
-      console.log("orderId:", orderId);
-      await this.recordOrderItem(orderId, input);
+      await this.recordOrderItem(newOrder._id, verifiedItems);
 
       return newOrder;
     } catch (err) {
       console.log("Error, model:createOrder:", err);
+
+      if (err instanceof Errors) throw err;
+
       throw new Errors(HttpCode.BAD_REQUEST, Message.CREATE_FAILED);
     }
   }

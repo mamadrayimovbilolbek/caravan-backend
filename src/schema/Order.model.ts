@@ -6,11 +6,13 @@ const orderSchema = new Schema(
     orderTotal: {
       type: Number,
       required: true,
+      min: 0,
     },
 
     orderDelivery: {
       type: Number,
       required: true,
+      min: 0,
     },
 
     orderStatus: {
