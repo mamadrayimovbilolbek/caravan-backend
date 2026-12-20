@@ -87,7 +87,7 @@ class OrderService {
         0
       );
 
-      const delivery = amount < 100 ? 5 : 0;
+      const delivery = amount < 500 ? 15 : 0;
 
       const newOrder: Order = await this.orderModel.create({
         orderTotal: amount + delivery,
