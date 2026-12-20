@@ -29,7 +29,7 @@ routerAdmin.get(
 routerAdmin.post(
     "/product/create",
     adminController.verifyAdmin,
-    makeUploader("products").array("productImages", 5),
+    makeUploader("products").array("productImages", 4),
     productController.createNewProduct
 );
 routerAdmin.post(
